@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TANVI. | Premium Fashion - Order Online</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box} body{font-family:'Poppins',sans-serif;background:#fff9fb;color:#222}
+.topbar{background:#111;color:#fff;text-align:center;padding:9px;font-size:13px}.topbar b{color:#ff5c8a}
+nav{display:flex;justify-content:space-between;align-items:center;padding:14px 50px;background:#fff;box-shadow:0 2px 12px rgba(0,0,0,.07);position:sticky;top:0;z-index:100}
+.logo{font-family:'Playfair Display',serif;font-size:30px;font-weight:800}.logo span{color:#e91e63}.logo small{display:block;font-size:9px;letter-spacing:4px;color:#888;font-family:'Poppins'}
+.nav-links{display:flex;list-style:none;gap:24px}.nav-links a{text-decoration:none;color:#333;font-weight:600;font-size:14px}
+.cart-btn{background:#e91e63;color:#fff;border:none;padding:11px 20px;border-radius:25px;cursor:pointer;font-weight:700}
+.hero{display:flex;align-items:center;padding:45px 50px;gap:35px;background:linear-gradient(90deg,#ffe0ec,#fff9fb)}
+.hero h1{font-family:'Playfair Display',serif;font-size:54px;line-height:1.05}.hero h1 span{color:#e91e63;font-style:italic}
+.hero p{color:#666;margin:14px 0;line-height:1.6}
+.hero-stats{display:flex;gap:28px;margin:18px 0}.hero-stats b{font-size:22px;display:block}.hero-stats span{font-size:12px;color:#888}
+.hero img{width:100%;height:470px;object-fit:cover;border-radius:22px}
+.btn-black{background:#111;color:#fff;padding:13px 26px;border:none;border-radius:30px;font-weight:600;cursor:pointer}
+.btn-white{background:#fff;border:1px solid #ddd;padding:13px 26px;border-radius:30px;font-weight:600;cursor:pointer;margin-left:8px}
+.cats{display:flex;justify-content:center;gap:10px;padding:25px 15px 0;flex-wrap:wrap}
+.cat{background:#fff;border:1px solid #f0d0da;padding:10px 20px;border-radius:30px;cursor:pointer;font-weight:600}.cat.active{background:#e91e63;color:#fff}
+.section{padding:30px 50px 50px}.products{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.card{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 4px 16px rgba(0,0,0,.06);transition:.3s}.card:hover{transform:translateY(-5px)}
+.card img{width:100%;height:300px;object-fit:cover}.card-body{padding:14px}
+.card-body small{color:#e91e63;font-weight:700;font-size:11px}.card-body h3{font-size:15px;margin:4px 0}
+.price{font-weight:700}.price s{color:#aaa;font-size:13px}
+.size-row{display:flex;gap:6px;margin:10px 0;flex-wrap:wrap}.size-row button{padding:6px 12px;border:1px solid #ddd;background:#fff;border-radius:8px;cursor:pointer;font-weight:600}.size-row button.selected{background:#111;color:#fff}
+.add-btn{width:100%;background:#111;color:#fff;border:none;padding:11px;border-radius:10px;cursor:pointer;font-weight:600}
+.buy-btn{width:100%;background:#e91e63;color:#fff;border:none;padding:11px;border-radius:10px;cursor:pointer;font-weight:700;margin-top:8px}
+.why{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin:0 50px 40px}.why div{background:#fff;padding:18px;border-radius:14px;text-align:center;box-shadow:0 4px 12px rgba(0,0,0,.05)}.why b{display:block;margin-top:8px}.why span{font-size:13px;color:#888}
+.cart-drawer{position:fixed;top:0;right:-100%;width:390px;max-width:92%;height:100%;background:#fff;z-index:1000;box-shadow:-10px 0 30px rgba(0,0,0,.2);transition:.3s;padding:20px;overflow-y:auto}.cart-drawer.open{right:0}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;z-index:999}.overlay.show{display:block}
+input,select,textarea{width:100%;padding:12px;margin:7px 0;border:1px solid #ddd;border-radius:10px;font-family:'Poppins'}
+.order-btn{background:#25D366;color:#fff;border:none;padding:14px;width:100%;border-radius:12px;font-weight:700;cursor:pointer;font-size:16px;margin-top:10px}
+.cart-item{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid #eee;align-items:center}.cart-item img{width:65px;height:70px;object-fit:cover;border-radius:10px}
+footer{background:#111;color:#fff;padding:32px;text-align:center}footer p{color:#aaa;font-size:13px;margin-top:8px}
+@media(max-width:850px){nav,.hero,.section{padding:20px}.nav-links{display:none}.hero{flex-direction:column;text-align:center}.hero img{height:320px}.hero h1{font-size:38px}.products{grid-template-columns:repeat(2,1fr)}.why{grid-template-columns:repeat(2,1fr);margin:0 20px 30px}}
+</style>
+</head>
+<body>
+
+<div class="topbar">✨ <b>Flat 50% OFF</b> | Free Delivery Above ₹999 | COD Available | 7-Day Easy Return</div>
+
+<nav>
+<div class="logo">TANVI<span>.</span><small>FASHION STORE</small></div>
+<ul class="nav-links"><li><a href="#">Home</a></li><li><a href="#products">Dresses</a></li><li><a href="#products">Saree</a></li><li><a href="#products">Kurti</a></li><li><a href="#products">Lehenga</a></li></ul>
+<button class="cart-btn" onclick="openCart()">🛒 Cart (<span id="count">0</span>)</button>
+</nav>
+
+<div class="hero">
+<div style="flex:1">
+<span style="background:#fff;color:#e91e63;padding:6px 14px;border-radius:20px;font-size:12px;font-weight:700;">● NEW COLLECTION 2026</span>
+<h1>Wear The Style<br>That Loves <span>You Back</span></h1>
+<p>Tanvi Fashion - Premium Dress, Saree, Kurti & Lehenga. Select size, place order, get home delivery!</p>
+<div class="hero-stats"><div><b>500+</b><span>Happy Customers</span></div><div><b>100+</b><span>Designs</span></div><div><b>4.9 ★</b><span>Rating</span></div></div>
+<button class="btn-black" onclick="scrollP()">Shop Now →</button><button class="btn-white" onclick="filterItems('Saree',null)">View Saree</button>
+</div>
+<div style="flex:1"><img src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=900"></div>
+</div>
+
+<div class="cats">
+<button class="cat active" onclick="filterItems('all',this)">✨ All</button>
+<button class="cat" onclick="filterItems('Dress',this)">👗 Dress</button>
+<button class="cat" onclick="filterItems('Saree',this)">🥻 Saree</button>
+<button class="cat" onclick="filterItems('Kurti',this)">👚 Kurti</button>
+<button class="cat" onclick="filterItems('Lehenga',this)">💃 Lehenga</button>
+</div>
+
+<div class="section" id="products">
+<h2 style="font-family:'Playfair Display',serif;text-align:center;font-size:32px;">Shop Tanvi's Collection</h2>
+<p style="text-align:center;color:#888;margin:6px 0 22px;" id="showing">Showing 16 Products</p>
+<div class="products" id="productBox"></div>
+</div>
+
+<div class="why">
+<div>🚚<b>Fast Delivery</b><span>2-4 Days All Mumbai</span></div>
+<div>💵<b>COD Available</b><span>Cash on Delivery</span></div>
+<div>🔄<b>Easy Return</b><span>7-Day Return Policy</span></div>
+<div>✅<b>Best Quality</b><span>Premium Fabric</span></div>
+</div>
+
+<div class="overlay" id="overlay" onclick="closeCart()"></div>
+<div class="cart-drawer" id="cartDrawer">
+<button onclick="closeCart()" style="float:right;background:#f5f5f5;border:none;padding:6px 12px;border-radius:50%;cursor:pointer;">✕</button>
+<h2>🛒 Your Cart</h2>
+<div id="cartItems" style="margin-top:15px;"></div>
+<div id="cartTotal" style="font-weight:700;font-size:18px;margin-top:12px;"></div>
+
+<h3 style="margin-top:22px;">📦 Order Details</h3>
+<p style="font-size:13px;color:#666;">Fill this form, order will go to WhatsApp</p>
+<input id="cName" placeholder="Your Name *">
+<input id="cPhone" placeholder="10-Digit Mobile Number *" type="tel" maxlength="10" oninput="this.value=this.value.replace(/[^0-9]/g,'')">
+<textarea id="cAddress" placeholder="Full Address + Pincode *"></textarea>
+<select id="cPay"><option>COD - Cash on Delivery</option><option>UPI / GPay / PhonePe</option><option>Bank Transfer</option></select>
+<button class="order-btn" onclick="placeOrder()">✅ Place Order on WhatsApp</button>
+<button onclick="clearCart()" style="background:none;border:none;color:#e91e63;cursor:pointer;width:100%;margin-top:10px;">Clear Cart</button>
+</div>
+
+<div id="success" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:2000;align-items:center;justify-content:center;">
+<div style="background:#fff;padding:30px;border-radius:20px;text-align:center;max-width:350px;margin:20px;"><h1 style="font-size:50px;">🎉</h1><h2>Order Successful!</h2><p id="successText" style="color:#666;margin:10px 0;"></p><button onclick="document.getElementById('success').style.display='none'" style="background:#e91e63;color:#fff;border:none;padding:12px 25px;border-radius:30px;cursor:pointer;font-weight:700;">Continue Shopping</button></div>
+</div>
+
+<footer><h2 style="font-family:'Playfair Display',serif;letter-spacing:3px;">TANVI<span style="color:#ff5c8a">.</span></h2><p>Goregaon, Mumbai • Instagram: @tanvi.fashion • WhatsApp Order Available<br>© 2026 Tanvi Fashion | Made with ❤️ for Tanvi</p></footer>
+
+<script>
+const products=[
+{name:"Pink Floral Party Dress",cat:"Dress",price:1299,old:2599,img:"https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=600"},
+{name:"Red Evening Dress",cat:"Dress",price:1499,old:2999,img:"https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?w=600"},
+{name:"White Summer Dress",cat:"Dress",price:999,old:1999,img:"https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?w=600"},
+{name:"Black Classy Dress",cat:"Dress",price:1799,old:3599,img:"https://images.unsplash.com/photo-1509631179647-0177331693ae?w=600"},
+{name:"Red Silk Saree",cat:"Saree",price:1999,old:3999,img:"https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=600"},
+{name:"Green Banarasi Saree",cat:"Saree",price:2499,old:4999,img:"https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?w=600"},
+{name:"Pink Designer Saree",cat:"Saree",price:1799,old:3499,img:"https://images.unsplash.com/photo-1583391733956-6c78276477e2?w=600"},
+{name:"Yellow Cotton Saree",cat:"Saree",price:1199,old:2399,img:"https://images.unsplash.com/photo-1610189844802-1b1e1b0a0d0a?w=600"},
+{name:"Floral Printed Kurti",cat:"Kurti",price:699,old:1399,img:"https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?w=600"},
+{name:"Pink Anarkali Kurti",cat:"Kurti",price:899,old:1799,img:"https://images.unsplash.com/photo-1585487000160-6ebcfceb0d03?w=600"},
+{name:"Blue Denim Kurti",cat:"Kurti",price:799,old:1599,img:"https://images.unsplash.com/photo-1622122201714-77da0ca8e5d2?w=600"},
+{name:"White Chikankari Kurti",cat:"Kurti",price:999,old:1999,img:"https://images.unsplash.com/photo-1606902965551-dce093cda6e7?w=600"},
+{name:"Bridal Red Lehenga",cat:"Lehenga",price:4999,old:9999,img:"https://images.unsplash.com/photo-1583939003579-730e3918a45a?w=600"},
+{name:"Baby Pink Lehenga",cat:"Lehenga",price:3999,old:7999,img:"https://images.unsplash.com/photo-1594463750939-ebb28c3f7f75?w=600"},
+{name:"Golden Royal Lehenga",cat:"Lehenga",price:5999,old:11999,img:"https://images.unsplash.com/photo-1610018556010-1e761d63e1d6?w=600"},
+{name:"Green Festive Lehenga",cat:"Lehenga",price:4499,old:8999,img:"https://images.unsplash.com/photo-1603217041430-3447a5f4f6b4?w=600"},
+];
+let cart=[], selectedSize={};
+function render(list){let box=document.getElementById('productBox');box.innerHTML='';list.forEach(p=>{let idx=products.indexOf(p);box.innerHTML+=`<div class="card"><img src="${p.img}"><div class="card-body"><small>TANVI • ${p.cat.toUpperCase()}</small><h3>${p.name}</h3><div style="color:#ffb400;">★★★★★ 4.9</div><div class="price">₹${p.price} <s>₹${p.old}</s></div><div class="size-row" id="size-${idx}"><button onclick="selectSize(${idx},'S',this)">S</button><button onclick="selectSize(${idx},'M',this)">M</button><button onclick="selectSize(${idx},'L',this)">L</button><button onclick="selectSize(${idx},'XL',this)">XL</button><button onclick="selectSize(${idx},'Free',this)">Free</button></div><button class="add-btn" onclick="addToCart(${idx})">Add to Cart 🛒</button><button class="buy-btn" onclick="buyNow(${idx})">Buy Now ⚡</button></div></div>`});document.getElementById('showing').innerText='Showing '+list.length+' Products';}
+function selectSize(idx,size,btn){selectedSize[idx]=size;document.querySelectorAll(`#size-${idx} button`).forEach(b=>b.classList.remove('selected'));btn.classList.add('selected');}
+function addToCart(idx){let size=selectedSize[idx]||'M';let f=cart.find(c=>c.idx===idx&&c.size===size);if(f)f.qty++;else cart.push({idx,size,qty:1});updateCart();alert(products[idx].name+' (Size '+size+') added to cart!');}
+function buyNow(idx){addToCart(idx);openCart();}
+function updateCart(){document.getElementById('count').innerText=cart.reduce((a,c)=>a+c.qty,0);let html='',total=0;if(!cart.length)html='<p style="text-align:center;color:#888;padding:20px;">Cart is empty.<br>Please add a dress 😊</p>';cart.forEach((c,i)=>{let p=products[c.idx];total+=p.price*c.qty;html+=`<div class="cart-item"><img src="${p.img}"><div style="flex:1"><b>${p.name}</b><br><span style="font-size:12px;color:#888;">Size: ${c.size} • ₹${p.price}</span><br><button onclick="changeQty(${i},-1)" style="padding:2px 8px;">-</button> ${c.qty} <button onclick="changeQty(${i},1)" style="padding:2px 8px;">+</button></div><b>₹${p.price*c.qty}</b> <button onclick="removeItem(${i})" style="border:none;background:none;cursor:pointer;">❌</button></div>`});document.getElementById('cartItems').innerHTML=html;document.getElementById('cartTotal').innerText=cart.length?'Total: ₹'+total+' + Free Delivery':'';}
+function changeQty(i,d){cart[i].qty+=d;if(cart[i].qty<=0)cart.splice(i,1);updateCart();}
+function removeItem(i){cart.splice(i,1);updateCart();}
+function clearCart(){cart=[];updateCart();}
+function openCart(){document.getElementById('cartDrawer').classList.add('open');document.getElementById('overlay').classList.add('show');updateCart();}
+function closeCart(){document.getElementById('cartDrawer').classList.remove('open');document.getElementById('overlay').classList.remove('show');}
+function filterItems(cat,btn){document.querySelectorAll('.cat').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');render(cat==='all'?products:products.filter(p=>p.cat===cat));scrollP();}
+function scrollP(){document.getElementById('products').scrollIntoView({behavior:'smooth'});}
+
+function placeOrder(){
+    let name = document.getElementById('cName').value.trim();
+    let phone = document.getElementById('cPhone').value.trim();
+    let addr = document.getElementById('cAddress').value.trim();
+    let pay = document.getElementById('cPay').value;
+
+    if(!cart.length){ alert('First add something to cart!'); return; }
+    if(!name){ alert('Please enter your Name!'); return; }
+
+    // PHONE VALIDATION - EXACTLY 10 DIGITS
+    if(!/^[0-9]{10}$/.test(phone)){
+        alert('Please enter a valid 10-digit Mobile Number!');
+        document.getElementById('cPhone').focus();
+        return;
+    }
+    if(!addr){ alert('Please enter your Full Address!'); return; }
+
+    let total = cart.reduce((a,c)=>a+products[c.idx].price*c.qty,0);
+    let msg = `Hi Tanvi! I want to Order%0A%0A`;
+    cart.forEach(c=>{let p=products[c.idx];msg+=`• ${p.name} - Size ${c.size} x ${c.qty} = ₹${p.price*c.qty}%0A`;});
+    msg+=`%0ATotal: ₹${total}%0AName: ${name}%0APhone: ${phone}%0AAddress: ${addr}%0APayment: ${pay}`;
+
+    document.getElementById('successText').innerText = `${name}, your order of ₹${total} is confirmed!`;
+    document.getElementById('success').style.display='flex';
+    window.open(`https://wa.me/919999999999?text=${msg}`,'_blank');
+    cart=[]; updateCart(); closeCart();
+}
+render(products); updateCart();
+</script>
+</body>
+</html>
